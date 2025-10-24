@@ -35,7 +35,7 @@ server {
         proxy_pass http://${ORYX_SERVER}$request_uri;
 
         proxy_cache srs_cache;
-        proxy_cache_key $scheme$proxy_host$uri$args;
+        proxy_cache_key $scheme$proxy_host$uri;
         proxy_cache_valid 200 302 ${SRS_M3U8_EXPIRE}s;
 
         # Remove existing CORS headers from upstream
